@@ -21,7 +21,17 @@ PITCH = (
 )
 
 
+def check_pitch(text: str) -> None:
+    """Fail loudly if the pitch would fail the competition gate."""
+    lines = text.strip().splitlines()
+    assert len(lines) == 4, f"pitch must be exactly 4 lines, got {len(lines)}"
+    assert 1 <= len(text) <= 800, f"pitch must be 1-800 chars, got {len(text)}"
+    assert len(text.split()) <= 120, "pitch must be at most 120 words"
+    assert text.strip(), "pitch must not be only whitespace"
+
+
 def main() -> None:
+    check_pitch(PITCH)
     output_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(output_dir, exist_ok=True)
     path = os.path.join(output_dir, "entry.txt")
